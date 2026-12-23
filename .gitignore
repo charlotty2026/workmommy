@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+workbench/data/
+bus/data/
+.env
