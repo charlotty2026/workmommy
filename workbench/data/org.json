@@ -1,0 +1,29 @@
+[
+ {
+  "id": "director",
+  "name": "总指挥",
+  "dept": "管理层",
+  "role": "总指挥",
+  "duties": "拆任务、派活、汇总进度",
+  "status": "在职",
+  "report_to": ""
+ },
+ {
+  "id": "writer",
+  "name": "写手",
+  "dept": "内容部",
+  "role": "主笔",
+  "duties": "按任务卡交付初稿，回 [DONE]",
+  "status": "在职",
+  "report_to": "director"
+ },
+ {
+  "id": "reviewer",
+  "name": "审核",
+  "dept": "内容部",
+  "role": "审稿",
+  "duties": "审稿，出修改意见",
+  "status": "在职",
+  "report_to": "director"
+ }
+]

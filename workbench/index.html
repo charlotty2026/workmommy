@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work妈咪 · 一人公司的数字部门</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e5e7eb; --text:#111827; --muted:#6b7280;
+  --accent:#2563eb; --accent-soft:#eff6ff; --ok:#059669; --warn:#d97706; --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 22px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-size:18px;font-weight:700;letter-spacing:.2px}
+.brand small{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);white-space:nowrap}
+.chip.on{color:var(--ok);border-color:#a7f3d0;background:#ecfdf5}
+.chip.off{color:var(--danger);border-color:#fecaca;background:#fef2f2}
+nav{display:flex;gap:4px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);
+  overflow-x:auto}
+nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:18px 18px 80px}
+.pane{display:none}
+.pane.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;
+  font:inherit;cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+button.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.btn.primary:hover{opacity:.92;color:#fff}
+button.btn.ok{color:var(--ok);border-color:#a7f3d0}
+button.btn.danger{color:var(--danger);border-color:#fecaca}
+button.btn.sm{padding:3px 9px;font-size:12px}
+.grow{flex:1;min-width:200px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:12px;overflow-x:auto;
+  padding-bottom:4px}
+.col{background:#eef0f3;border-radius:10px;padding:8px;min-height:120px}
+.col h3{margin:2px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;display:flex;
+  justify-content:space-between}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 11px;
+  margin-bottom:8px}
+.card .tid{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}
+.card .ttl{font-weight:600;margin:3px 0}
+.card .meta{font-size:12px;color:var(--muted)}
+.card .last{font-size:12px;color:#374151;background:var(--bg);border-radius:6px;padding:4px 7px;
+  margin-top:6px}
+.card .acts{display:flex;gap:6px;margin-top:8px}
+.prio{font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px}
+.prio-高{background:#fef2f2;color:var(--danger)}
+.prio-中{background:#fffbeb;color:var(--warn)}
+.prio-低{background:#f3f4f6;color:var(--muted)}
+.proactive{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.pk{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;font-size:13px}
+.pk b{margin-right:6px}
+.todo-strip{display:flex;gap:8px;flex-wrap:wrap}
+.msg{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.msg:last-child{border-bottom:0}
+.msg .who{min-width:74px;font-weight:600;color:#374151}
+.msg .tm{color:var(--muted);font-size:12px;min-width:70px}
+.msg .ct{white-space:pre-wrap;word-break:break-word}
+.msg.human .who{color:var(--accent)}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mem .role{color:var(--muted);font-size:12px}
+.mem .duty{margin-top:6px;font-size:13px}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#ecfdf5;
+  color:var(--ok);margin-left:6px}
+.badge.away{background:#f3f4f6;color:var(--muted)}
+.appr .st{font-size:12px;color:var(--muted)}
+.appr .detail{font-size:13px;white-space:pre-wrap;margin:6px 0}
+.board-item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.board-item:last-child{border-bottom:0}
+.board-item h4{margin:0 0 3px}
+.empty{color:var(--muted);padding:14px;text-align:center;font-size:13px}
+@media (max-width:720px){
+  .cols{grid-template-columns:repeat(4,minmax(72vw,1fr))}
+  header{padding:10px 14px}
+  main{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Work妈咪 <small>一人公司的数字部门</small></div>
+  <div class="chips" id="chips"></div>
+</header>
+<nav id="nav">
+  <button data-tab="tasks" class="on">任务</button>
+  <button data-tab="conv">对话</button>
+  <button data-tab="org">编制</button>
+  <button data-tab="approvals">审批</button>
+  <button data-tab="board">公告</button>
+</nav>
+<main>
+  <!-- 任务 -->
+  <section class="pane on" id="pane-tasks">
+    <div class="box">
+      <div class="row">
+        <input class="grow" id="dispatchInput" placeholder="说人话派活：写一篇…初稿 / 审一下这篇稿子 / …（回车）">
+        <button class="btn primary" onclick="dispatch()">交给总指挥</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input class="grow" id="ntTitle" placeholder="或者直接建一张任务卡：标题">
+        <select id="ntOwner"></select>
+        <select id="ntPrio"><option>中</option><option>高</option><option>低</option></select>
+        <button class="btn" onclick="newTask()">建单</button>
+      </div>
+    </div>
+    <div class="proactive" id="proactive"></div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <!-- 对话 -->
+  <section class="pane" id="pane-conv">
+    <div class="box">
+      <div id="convList"></div>
+      <div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+        <input class="grow" id="convInput" placeholder="以老板身份在对话流里说一句…（回车）">
+        <button class="btn primary" onclick="say()">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编制 -->
+  <section class="pane" id="pane-org">
+    <div class="box">
+      <div class="muted small" style="margin-bottom:8px">编制就是文件 <code>workbench/data/org.json</code>：改文件就改组织。岗位职责就是路由表。</div>
+      <div id="orgList" class="org-grid"></div>
+    </div>
+  </section>
+
+  <!-- 审批 -->
+  <section class="pane" id="pane-approvals">
+    <div class="box">
+      <div class="row">
+        <input class="grow" id="apTitle" placeholder="不可逆的事要人批：例如「给 XX 客户发报价单」">
+        <input class="grow" id="apDetail" placeholder="详情（可选）">
+        <button class="btn" onclick="newApproval()">提一条待拍板</button>
+      </div>
+    </div>
+    <div id="approvalList"></div>
+  </section>
+
+  <!-- 公告 -->
+  <section class="pane" id="pane-board">
+    <div class="box">
+      <div class="row">
+        <input class="grow" id="bdTitle" placeholder="公告标题：例如「本周交付了 3 张稿」">
+        <input class="grow" id="bdContent" placeholder="内容（可选）">
+        <button class="btn" onclick="newBoard()">贴公告</button>
+      </div>
+    </div>
+    <div class="box" id="boardList"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = {org:[],tasks:[],conv:[],approvals:[],board:[],proactive:[],stats:{},bus:{},now:''};
+let tab = 'tasks';
+const STATUSES = ['待办','进行中','待验收','已完成'];
+
+async function api(path, body){
+  const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  return r.json();
+}
+const nameOf = id => (S.org.find(m => m.id === id) || {}).name || id;
+
+async function refresh(){
+  try { S = await api('/api/state'); render(); } catch(e) { console.error(e); }
+}
+function render(){
+  renderChips(); renderTasks(); renderConv(); renderOrg(); renderApprovals(); renderBoard();
+}
+
+/* ---------- chips ---------- */
+function renderChips(){
+  const s = S.stats || {};
+  $('#chips').innerHTML =
+    `<span class="chip ${S.bus && S.bus.online ? 'on' : 'off'}">总线 ${S.bus && S.bus.online ? '在线' : '离线'}</span>` +
+    `<span class="chip">待办 ${s['待办']||0}</span>` +
+    `<span class="chip">进行中 ${s['进行中']||0}</span>` +
+    `<span class="chip">待验收 ${s['待验收']||0}</span>` +
+    `<span class="chip">已完成 ${s['已完成']||0}</span>` +
+    (s['待拍板'] ? `<span class="chip off">待拍板 ${s['待拍板']}</span>` : '');
+}
+
+/* ---------- tasks ---------- */
+function renderTasks(){
+  // 员工下拉
+  const sel = $('#ntOwner'); const cur = sel.value;
+  sel.innerHTML = S.org.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+  if (cur) sel.value = cur;
+
+  // 待你处理
+  const pk = S.proactive || [];
+  $('#proactive').innerHTML = pk.length
+    ? pk.map(p => `<div class="pk"><b>${esc(p.kind)}</b>${esc(p.text)}</div>`).join('')
+    : '';
+
+  // 四列
+  $('#cols').innerHTML = STATUSES.map(st => {
+    const list = (S.tasks || []).filter(t => t.status === st)
+      .sort((a,b) => (b.created_ts||0) - (a.created_ts||0));
+    const cards = list.length ? list.map(taskCard).join('') : '<div class="empty">暂无</div>';
+    return `<div class="col"><h3>${st}<span>${list.length}</span></h3>${cards}</div>`;
+  }).join('');
+}
+function taskCard(t){
+  const last = (t.progress || []).slice(-1)[0];
+  let acts = '';
+  if (t.status === '待验收') {
+    acts = `<button class="btn sm ok" onclick="taskAct('accept','${esc(t.id)}')">验收</button>
+            <button class="btn sm danger" onclick="rejectTask('${esc(t.id)}')">驳回</button>`;
+  } else if (t.status === '待办') {
+    acts = `<button class="btn sm" onclick="taskAct('claim','${esc(t.id)}')">我来接</button>`;
+  }
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between">
+      <span class="tid">${esc(t.id)}</span>
+      <span class="prio prio-${esc(t.priority||'中')}">${esc(t.priority||'中')}</span>
+    </div>
+    <div class="ttl">${esc(t.title)}</div>
+    <div class="meta">${esc(nameOf(t.owner))} · ${esc(t.created || '')}${t.verified_by ? ' · 验收人 ' + esc(t.verified_by) : ''}</div>
+    ${last ? `<div class="last">${esc(last.who)}：${esc(last.text)}</div>` : ''}
+    ${acts ? `<div class="acts">${acts}</div>` : ''}
+  </div>`;
+}
+async function taskAct(action, id, extra){
+  const r = await api('/api/task', Object.assign({action, id, by:'老板'}, extra || {}));
+  if (!r.ok) alert(r.error || '操作失败');
+  refresh();
+}
+function rejectTask(id){
+  const note = prompt('驳回原因（写手要返工的）');
+  if (note === null) return;
+  taskAct('reject', id, {note});
+}
+async function newTask(){
+  const title = $('#ntTitle').value.trim();
+  if (!title) return;
+  const r = await api('/api/task', {action:'create', title, owner:$('#ntOwner').value, priority:$('#ntPrio').value, by:'老板'});
+  if (!r.ok) { alert(r.error || '建单失败'); return; }
+  $('#ntTitle').value = '';
+  refresh();
+}
+async function dispatch(){
+  const el = $('#dispatchInput'); const text = el.value.trim();
+  if (!text) return;
+  el.value = '';
+  const r = await api('/api/dispatch', {text, by:'老板'});
+  if (!r.ok) alert(r.error || '派活失败');
+  refresh();
+}
+
+/* ---------- conv ---------- */
+function renderConv(){
+  const box = $('#convList');
+  const conv = S.conv || [];
+  box.innerHTML = conv.length ? conv.map(m => `
+    <div class="msg ${m.role === 'human' ? 'human' : ''}">
+      <span class="who">${esc(m.who || (m.role === 'human' ? '老板' : '系统'))}</span>
+      <span class="tm">${esc(m.time || '')}</span>
+      <span class="ct grow">${esc(m.content)}</span>
+    </div>`).join('') : '<div class="empty">还没有对话</div>';
+}
+async function say(){
+  const el = $('#convInput'); const text = el.value.trim();
+  if (!text) return;
+  el.value = '';
+  await api('/api/conv', {role:'human', who:'老板', content:text});
+  refresh();
+}
+
+/* ---------- org ---------- */
+function renderOrg(){
+  const org = S.org || [];
+  const depts = {};
+  org.forEach(m => { const d = m.dept || '未分组'; (depts[d] = depts[d] || []).push(m); });
+  const html = Object.keys(depts).map(d => depts[d].map(m => {
+    const boss = m.report_to ? ' · 汇报 ' + esc(nameOf(m.report_to)) : '';
+    return `<div class="box mem">
+      <div class="row" style="justify-content:space-between">
+        <b>${esc(m.name)}</b>
+        <span class="badge ${m.status === '在职' ? '' : 'away'}">${esc(m.status || '在职')}</span>
+      </div>
+      <div class="role">${esc(d)} · ${esc(m.role || '')}${boss}</div>
+      <div class="duty">${esc(m.duties || '')}</div>
+    </div>`;
+  }).join('')).join('');
+  $('#orgList').innerHTML = html || '<div class="empty">编制是空的：编辑 workbench/data/org.json</div>';
+}
+
+/* ---------- approvals ---------- */
+function renderApprovals(){
+  const list = (S.approvals || []).slice().reverse();
+  $('#approvalList').innerHTML = list.length ? list.map(a => {
+    const acts = a.status === '待拍板'
+      ? `<div class="acts"><button class="btn sm ok" onclick="decide('${esc(a.id)}','approve')">批准</button>
+         <button class="btn sm danger" onclick="decide('${esc(a.id)}','reject')">驳回</button></div>` : '';
+    return `<div class="box appr">
+      <div class="row" style="justify-content:space-between">
+        <b>${esc(a.id)} · ${esc(a.title)}</b>
+        <span class="st">${esc(a.status)}${a.decided_by ? ' · ' + esc(a.decided_by) + ' ' + esc(a.decided_at||'') : ''}</span>
+      </div>
+      ${a.detail ? `<div class="detail">${esc(a.detail)}</div>` : ''}
+      ${acts}
+    </div>`;
+  }).join('') : '<div class="empty">没有待拍板的事项</div>';
+}
+async function newApproval(){
+  const title = $('#apTitle').value.trim();
+  if (!title) return;
+  await api('/api/approval', {action:'create', title, detail:$('#apDetail').value.trim(), by:'老板'});
+  $('#apTitle').value = ''; $('#apDetail').value = '';
+  refresh();
+}
+async function decide(id, decision){
+  await api('/api/approval', {action:'decide', id, decision, by:'老板'});
+  refresh();
+}
+
+/* ---------- board ---------- */
+function renderBoard(){
+  const list = (S.board || []).slice().reverse();
+  $('#boardList').innerHTML = list.length ? list.map(b => `
+    <div class="board-item">
+      <h4>${esc(b.title)}</h4>
+      <div class="small muted">${esc(b.by || '')} · ${esc(b.time || '')}</div>
+      ${b.content ? `<div style="margin-top:4px;font-size:13px;white-space:pre-wrap">${esc(b.content)}</div>` : ''}
+    </div>`).join('') : '<div class="empty">公告板还是空的</div>';
+}
+async function newBoard(){
+  const title = $('#bdTitle').value.trim();
+  if (!title) return;
+  await api('/api/board', {title, content:$('#bdContent').value.trim(), by:'老板'});
+  $('#bdTitle').value = ''; $('#bdContent').value = '';
+  refresh();
+}
+
+/* ---------- tabs & events ---------- */
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]'); if (!b) return;
+  tab = b.dataset.tab;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + tab));
+});
+$('#dispatchInput').addEventListener('keydown', e => { if (e.key === 'Enter') dispatch(); });
+$('#convInput').addEventListener('keydown', e => { if (e.key === 'Enter') say(); });
+$('#ntTitle').addEventListener('keydown', e => { if (e.key === 'Enter') newTask(); });
+
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>

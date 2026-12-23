@@ -1,0 +1,5 @@
+{
+  "director": "demo-token-director",
+  "writer": "demo-token-writer",
+  "reviewer": "demo-token-reviewer"
+}

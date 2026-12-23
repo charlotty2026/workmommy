@@ -2,10 +2,17 @@ __pycache__/
 *.pyc
 *.bak
 *.bak-*
-*.log
 node_modules/
 .DS_Store
 Thumbs.db
-workbench/data/
-bus/data/
 .env
+
+# 运行时产物（demo 数据文件仍然入库）
+bus/data/data.json
+bus/data/audit.jsonl
+bus/data/guard_state.json
+bus/data/guard_events.json
+bus/data/deadletter.jsonl
+bus/data/*.log
+workbench/data/*.log
+workbench/data/*.tmp
